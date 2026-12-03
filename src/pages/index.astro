@@ -25,15 +25,16 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
           <span>{posts.length} 篇</span>
         </p>
         <ul class="post-list">
-          {posts.map((post) => (
+          {posts.map((post, i) => (
             <li class="entry">
-              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <h2>
                   <a href={`/posts/${post.id}/`}>{post.data.title}</a>
                 </h2>
                 {post.data.description && <p>{post.data.description}</p>}
               </div>
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
             </li>
           ))}
         </ul>
