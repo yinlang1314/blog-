@@ -4,7 +4,10 @@ import { PROJECTS } from '../data/projects';
 ---
 
 <Base title="作品" description="做过的东西。">
-  <h1 class="page-title">作品</h1>
+  <header class="page-head">
+    <p class="eyebrow">Works</p>
+    <h1 class="page-title">作品</h1>
+  </header>
 
   {PROJECTS.length === 0 ? (
     <p class="empty">还没有作品。在 <code>src/data/projects.ts</code> 里加一条，这里就长出来。</p>

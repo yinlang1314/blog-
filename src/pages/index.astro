@@ -15,6 +15,7 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags ?? []))];
   <div class="home">
     <div>
   <div class="hero">
+    <p class="eyebrow">Paper Boat &amp; Rain</p>
     <p class="intro">
       写点技术，写点生活。<span class="intro-note">慢一点，也不着急。</span>
     </p>
@@ -25,10 +26,13 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags ?? []))];
       <p class="empty">还没有文章。</p>
     ) : (
       <>
-        <p class="list-label">
-          <span>文章</span>
-          <span>{posts.length} 篇</span>
-        </p>
+        <div class="list-head">
+          <p class="eyebrow">Latest Notes</p>
+          <p class="list-label">
+            <span>文章</span>
+            <span>{posts.length} 篇</span>
+          </p>
+        </div>
         <ul class="post-list">
           {posts.map((post, i) => (
             <li class="entry">

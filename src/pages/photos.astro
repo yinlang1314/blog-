@@ -18,7 +18,10 @@ const title = (f: string) => f.replace(/\.[^.]+$/, '');
 ---
 
 <Base title="照片" description="随手拍的照片。">
-  <h1 class="page-title">照片</h1>
+  <header class="page-head">
+    <p class="eyebrow">Photos</p>
+    <h1 class="page-title">照片</h1>
+  </header>
 
   {files.length === 0 ? (
     <p class="empty">还没有照片。图片丢进 <code>public/photos/</code>，这里就会自动出现。</p>
