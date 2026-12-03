@@ -605,6 +605,67 @@ main {
   color: var(--accent);
 }
 
+/* 文章页两栏：左边正文，右边目录与旧文 */
+.post-layout {
+  display: grid;
+  gap: var(--s6);
+}
+
+@media (min-width: 62rem) {
+  .post-layout {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: var(--s7);
+    align-items: start;
+  }
+}
+
+.post-layout .prose {
+  max-width: none;
+}
+
+.toc,
+.rail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc {
+  display: grid;
+  gap: 2px;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+}
+
+.toc a {
+  display: block;
+  padding-block: 2px;
+  color: var(--muted);
+}
+
+.toc a:hover {
+  color: var(--accent);
+}
+
+.toc-depth-3 {
+  padding-left: var(--s3);
+}
+
+.rail-list {
+  display: grid;
+  gap: var(--s2);
+  font-size: var(--t-s);
+  line-height: 1.5;
+}
+
+.rail-list a {
+  color: var(--ink);
+}
+
+.rail-list a:hover {
+  color: var(--accent);
+}
+
 .tag-row {
   display: flex;
   flex-wrap: wrap;
