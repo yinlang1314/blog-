@@ -45,7 +45,7 @@ draft: false
 
    ```bash
    cd blog
-   git remote add origin https://github.com/yinlang1314/仓库名.git
+   git remote add origin https://github.com/yinlang1314/blog-.git   # 已经设好了
    git push -u origin main
    ```
 
