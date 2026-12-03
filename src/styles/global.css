@@ -549,6 +549,20 @@ main {
   50% { transform: translateY(-3px) rotate(-4deg); }
 }
 
+/* 文章页返回 */
+.back {
+  display: inline-block;
+  margin-left: calc(var(--s2) * -1);
+  padding: var(--s1) var(--s2);
+  font-size: var(--t-xs);
+  color: var(--accent);
+}
+
+.back:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 /* 照片墙 */
 .gallery {
   list-style: none;
