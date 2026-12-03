@@ -1,13 +1,14 @@
-/* 一个方向：纸感编辑风。暖白纸面，一套暖灰中性色，一个墨蓝作强调色。 */
+/* 一个方向：纸质小报。暖纸底、细横线分割、衬线大标题，像一份打印出来的小册子。
+   规则：只有 6 个字号、1 个强调色、1 个圆角；间距一律取自 4/8/12/16/24/32/48/64。 */
 
 :root {
-  --paper: #faf8f4;
-  --surface: #f3efe8;
-  --line: #e3ddd3;
-  --muted: #6f6862;
-  --ink: #22201d;
+  --paper: #faf7f2;
+  --surface: #f1ece2;
+  --line: #e0d9cc;
+  --muted: #6a635b;
+  --ink: #1f1d1a;
   --accent: #1f4f76;
-  --accent-dark: #163a58;
+  --accent-dark: #14344c;
 
   --s1: 0.25rem;
   --s2: 0.5rem;
@@ -18,8 +19,8 @@
   --s7: 3rem;
   --s8: 4rem;
 
-  --t-xs: 0.875rem;
-  --t-s: 1rem;
+  --t-xs: 0.8125rem;
+  --t-s: 1.0625rem;
   --t-m: 1.25rem;
   --t-l: 1.5625rem;
   --t-xl: 1.953rem;
@@ -30,6 +31,7 @@
   --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 
   --radius: 2px;
+  --measure: 38rem;
 }
 
 *,
@@ -51,8 +53,13 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--t-s);
-  line-height: 1.7;
+  line-height: 1.8;
   text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
 }
 
 a {
@@ -63,7 +70,7 @@ a {
 a:hover {
   color: var(--accent-dark);
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.25em;
 }
 
 :focus-visible {
@@ -73,13 +80,14 @@ a:hover {
 
 .wrap {
   width: 100%;
-  max-width: 40rem;
+  max-width: var(--measure);
   margin: 0 auto;
   padding: 0 var(--s5);
 }
 
-/* 页头 */
+/* 报头 */
 .site-header {
+  border-top: 3px solid var(--ink);
   border-bottom: 1px solid var(--line);
 }
 
@@ -88,8 +96,7 @@ a:hover {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s4);
-  padding-top: var(--s5);
-  padding-bottom: var(--s5);
+  padding-block: var(--s5);
   flex-wrap: wrap;
 }
 
@@ -97,19 +104,20 @@ a:hover {
   font-family: var(--serif);
   font-size: var(--t-m);
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
   color: var(--ink);
 }
 
 .brand:hover {
-  color: var(--ink);
+  color: var(--accent);
   text-decoration: none;
 }
 
 .site-nav {
   display: flex;
-  gap: var(--s5);
+  gap: var(--s4);
   font-size: var(--t-xs);
+  letter-spacing: 0.14em;
 }
 
 .site-nav a {
@@ -127,43 +135,44 @@ a:hover {
 /* 主体 */
 main {
   flex: 1 0 auto;
-  padding: var(--s7) 0 var(--s8);
+  padding-block: var(--s7) var(--s8);
 }
 
-/* 页脚 */
-.site-footer {
-  border-top: 1px solid var(--line);
+/* 首页刊头 */
+.hero {
+  margin-bottom: var(--s6);
 }
 
-.site-footer .wrap {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--s4);
-  padding-top: var(--s5);
-  padding-bottom: var(--s5);
-  color: var(--muted);
-  font-size: var(--t-xs);
-}
-
-.site-footer a {
-  display: inline-block;
-  padding-block: var(--s1);
-}
-
-/* 首页 */
-.intro {
+.hero .intro {
+  margin: 0;
   font-family: var(--serif);
-  font-size: var(--t-m);
-  line-height: 1.6;
-  margin: 0 0 var(--s7);
-  max-width: 32rem;
+  font-size: var(--t-xl);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  max-width: 26rem;
 }
 
-.intro-note {
+.hero .intro-note {
   display: block;
-  margin-top: var(--s3);
+  margin-top: var(--s4);
   font-family: var(--sans);
   font-size: var(--t-xs);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* 列表 */
+.list-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin: 0 0 var(--s3);
+  font-size: var(--t-xs);
+  letter-spacing: 0.14em;
   color: var(--muted);
 }
 
@@ -171,21 +180,22 @@ main {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--s6);
+  border-top: 1px solid var(--line);
 }
 
 .entry {
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  gap: var(--s4);
-  align-items: baseline;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--s5);
+  padding-block: var(--s5);
+  border-bottom: 1px solid var(--line);
 }
 
 .entry time {
+  padding-top: var(--s1);
   font-family: var(--mono);
   font-size: var(--t-xs);
+  line-height: 1.5;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -196,6 +206,7 @@ main {
   font-size: var(--t-l);
   font-weight: 600;
   line-height: 1.35;
+  letter-spacing: -0.005em;
 }
 
 .entry h2 a {
@@ -209,27 +220,31 @@ main {
 
 .entry p {
   margin: var(--s2) 0 0;
+  max-width: 30rem;
   color: var(--muted);
-  font-size: var(--t-xs);
+  font-size: var(--t-s);
   line-height: 1.65;
 }
 
 .empty {
+  padding-block: var(--s6);
   color: var(--muted);
 }
 
 /* 文章页 */
 .post-header {
+  padding-bottom: var(--s5);
+  border-bottom: 1px solid var(--line);
   margin-bottom: var(--s6);
 }
 
 .post-header h1 {
-  margin: 0 0 var(--s3);
+  margin: 0 0 var(--s4);
   font-family: var(--serif);
   font-size: var(--t-2xl);
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .post-meta {
@@ -247,16 +262,16 @@ main {
 }
 
 .tag {
-  padding: 0 var(--s2);
+  padding: 1px var(--s2);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
   color: var(--muted);
+  letter-spacing: 0.06em;
 }
 
 /* 正文排版 */
 .prose {
   font-size: var(--t-s);
-  line-height: 1.85;
+  line-height: 1.9;
 }
 
 .prose > * {
@@ -283,11 +298,6 @@ main {
   line-height: 1.45;
 }
 
-.prose p,
-.prose li {
-  max-width: 36rem;
-}
-
 .prose ul,
 .prose ol {
   padding-left: 1.25em;
@@ -306,10 +316,6 @@ main {
   font-family: var(--serif);
 }
 
-.prose blockquote p {
-  max-width: none;
-}
-
 .prose code {
   font-family: var(--mono);
   font-size: 0.875em;
@@ -324,7 +330,7 @@ main {
   background: var(--surface);
   overflow-x: auto;
   font-size: var(--t-xs);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .prose pre code {
@@ -342,7 +348,7 @@ main {
 .prose hr {
   border: 0;
   border-top: 1px solid var(--line);
-  margin: var(--s7) 0;
+  margin-block: var(--s7);
 }
 
 .prose table {
@@ -367,21 +373,46 @@ main {
 
 /* 关于页 */
 .page-title {
-  margin: 0 0 var(--s6);
+  margin: 0 0 var(--s5);
   font-family: var(--serif);
   font-size: var(--t-xl);
   font-weight: 600;
   line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+/* 页脚 */
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding-block: var(--s5);
+  color: var(--muted);
+  font-size: var(--t-xs);
+  letter-spacing: 0.06em;
+}
+
+.site-footer a {
+  display: inline-block;
+  padding-block: var(--s1);
 }
 
 @media (max-width: 40rem) {
   .entry {
     grid-template-columns: 1fr;
-    gap: var(--s1);
+    gap: var(--s2);
   }
 
   .entry time {
     padding-top: 0;
+  }
+
+  .hero .intro {
+    font-size: var(--t-l);
   }
 
   .post-header h1 {

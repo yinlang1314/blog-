@@ -9,27 +9,35 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 ---
 
 <Base>
-  <p class="intro">
-    写点技术，写点生活。<span class="intro-note">慢一点，也不着急。</span>
-  </p>
+  <div class="hero">
+    <p class="intro">
+      写点技术，写点生活。<span class="intro-note">慢一点，也不着急。</span>
+    </p>
+  </div>
 
   {
     posts.length === 0 ? (
       <p class="empty">还没有文章。</p>
     ) : (
-      <ul class="post-list">
-        {posts.map((post) => (
-          <li class="entry">
-            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-            <div>
-              <h2>
-                <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-              </h2>
-              {post.data.description && <p>{post.data.description}</p>}
-            </div>
-          </li>
-        ))}
-      </ul>
+      <>
+        <p class="list-label">
+          <span>文章</span>
+          <span>{posts.length} 篇</span>
+        </p>
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li class="entry">
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              <div>
+                <h2>
+                  <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+                </h2>
+                {post.data.description && <p>{post.data.description}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </>
     )
   }
 </Base>
