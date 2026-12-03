@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+// 照片放在 public/photos/，构建时扫一遍目录，按文件名排序。
+// 用 cwd 而不是 import.meta.url：构建时页面是打包后的 chunk，相对路径会落空。
+const dir = resolve(process.cwd(), 'public/photos');
+let files: string[] = [];
+try {
+  files = readdirSync(dir)
+    .filter((f) => /\.(jpe?g|png|webp|avif|gif)$/i.test(f))
+    .sort();
+} catch {
+  files = [];
+}
+const title = (f: string) => f.replace(/\.[^.]+$/, '');
+---
+
+<Base title="照片" description="随手拍的照片。">
+  <h1 class="page-title">照片</h1>
+
+  {files.length === 0 ? (
+    <p class="empty">还没有照片。图片丢进 <code>public/photos/</code>，这里就会自动出现。</p>
+  ) : (
+    <ul class="gallery">
+      {files.map((f) => (
+        <li>
+          <figure class="shot">
+            <img src={`/photos/${encodeURIComponent(f)}`} alt={title(f)} loading="lazy" decoding="async" />
+            <figcaption>{title(f)}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>

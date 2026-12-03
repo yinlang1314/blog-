@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { PROJECTS } from '../data/projects';
+---
+
+<Base title="作品" description="做过的东西。">
+  <h1 class="page-title">作品</h1>
+
+  {PROJECTS.length === 0 ? (
+    <p class="empty">还没有作品。在 <code>src/data/projects.ts</code> 里加一条，这里就长出来。</p>
+  ) : (
+    <ul class="cards">
+      {PROJECTS.map((p) => (
+        <li class="card">
+          <h2 class="card-title">
+            {p.href ? <a href={p.href}>{p.title}</a> : p.title}
+          </h2>
+          <p class="card-desc">{p.desc}</p>
+          {p.tags?.length ? (
+            <ul class="tags">
+              {p.tags.map((t) => <li>{t}</li>)}
+            </ul>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>
