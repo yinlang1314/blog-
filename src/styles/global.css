@@ -75,6 +75,48 @@ a:hover {
   text-underline-offset: 3px;
 }
 
+/* 樱花：纯 CSS 飘落，纯装饰 */
+.petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petals span {
+  position: absolute;
+  top: -6vh;
+  width: 10px;
+  height: 10px;
+  border-radius: 50% 0 50% 50%;
+  background: linear-gradient(135deg, #ffd6e6, #f78fb8);
+  opacity: 0.7;
+  animation: petal-fall linear infinite;
+}
+
+.petals span:nth-child(1) { left: 6%; animation-duration: 13s; animation-delay: 0s; }
+.petals span:nth-child(2) { left: 18%; animation-duration: 17s; animation-delay: 3s; }
+.petals span:nth-child(3) { left: 29%; animation-duration: 11s; animation-delay: 6s; }
+.petals span:nth-child(4) { left: 38%; animation-duration: 15s; animation-delay: 1s; }
+.petals span:nth-child(5) { left: 47%; animation-duration: 19s; animation-delay: 8s; }
+.petals span:nth-child(6) { left: 56%; animation-duration: 12s; animation-delay: 4s; }
+.petals span:nth-child(7) { left: 64%; animation-duration: 16s; animation-delay: 9s; }
+.petals span:nth-child(8) { left: 72%; animation-duration: 14s; animation-delay: 2s; }
+.petals span:nth-child(9) { left: 81%; animation-duration: 18s; animation-delay: 7s; }
+.petals span:nth-child(10) { left: 88%; animation-duration: 12s; animation-delay: 5s; }
+.petals span:nth-child(11) { left: 94%; animation-duration: 15s; animation-delay: 10s; }
+.petals span:nth-child(12) { left: 25%; animation-duration: 20s; animation-delay: 12s; }
+
+@keyframes petal-fall {
+  to { transform: translateY(112vh) rotate(540deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals {
+    display: none;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--accent-2);
   outline-offset: 3px;
@@ -177,6 +219,7 @@ main {
   line-height: 1.4;
   letter-spacing: 0.02em;
   text-wrap: balance;
+  text-shadow: 0 2px 0 #ffffff, 0 -2px 0 #ffffff, 2px 0 0 #ffffff, -2px 0 0 #ffffff, 0 6px 18px rgba(201, 45, 116, 0.12);
 }
 
 .hero .intro-note {
@@ -488,6 +531,22 @@ main {
   display: inline-block;
   padding: var(--s1) var(--s2);
   color: var(--accent);
+}
+
+.sig {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.boat {
+  width: 18px;
+  height: 14px;
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-3px) rotate(-4deg); }
 }
 
 @media (max-width: 40rem) {

@@ -31,6 +31,11 @@ const isCurrent = (href: string) => (href === '/' ? here === '/' : here.startsWi
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
+    <div class="petals" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/">{SITE.title}</a>
@@ -50,7 +55,13 @@ const isCurrent = (href: string) => (href === '/' ? here === '/' : here.startsWi
 
     <footer class="site-footer">
       <div class="wrap">
-        <span>© {new Date().getFullYear()} {SITE.author}</span>
+        <span class="sig">
+          <svg class="boat" viewBox="0 0 24 18" aria-hidden="true" focusable="false">
+            <path d="M12 1 20 11H4Z" fill="#ffd0e2" />
+            <path d="M2 12h20l-3 5H5Z" fill="#ffb3d1" />
+          </svg>
+          © {new Date().getFullYear()} {SITE.author}
+        </span>
         <a href="/rss.xml">RSS</a>
       </div>
     </footer>
