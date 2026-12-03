@@ -605,7 +605,7 @@ main {
   color: var(--accent);
 }
 
-/* 文章页两栏：左边正文，右边目录与旧文 */
+/* 文章页：编辑排版式正文，左对齐、无卡片，右侧细栏 */
 .post-layout {
   display: grid;
   gap: var(--s6);
@@ -613,14 +613,53 @@ main {
 
 @media (min-width: 62rem) {
   .post-layout {
-    grid-template-columns: minmax(0, 1fr) 15rem;
-    gap: var(--s7);
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: var(--s8);
     align-items: start;
   }
 }
 
+.post-layout .post-header {
+  margin-bottom: var(--s5);
+  padding-bottom: var(--s4);
+  border-bottom: 1px dashed var(--pink-line);
+  text-align: left;
+}
+
+.post-layout .post-header h1 {
+  margin: 0 0 var(--s3);
+  font-size: var(--t-2xl);
+  line-height: 1.25;
+}
+
+.post-layout .post-meta {
+  justify-content: flex-start;
+  gap: var(--s2);
+}
+
 .post-layout .prose {
   max-width: none;
+  margin: 0;
+  padding: var(--s5) 0 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 1.0625rem;
+  line-height: 1.95;
+}
+
+.post-layout .comments {
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* 文章页右侧：细线列表，不用卡片 */
+.post-layout .rail-card {
+  padding: 0 0 0 var(--s4);
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
 }
 
 .toc,
@@ -683,20 +722,14 @@ main {
   font-size: var(--t-xs);
 }
 
-/* 文章页返回：胶囊芯片 */
+/* 文章页返回：小字链接 */
 .back {
   display: inline-flex;
   align-items: center;
   gap: var(--s1);
   margin-bottom: var(--s5);
-  padding: var(--s2) var(--s4);
-  border: 1px solid var(--pink-line);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 6px 18px -16px rgba(89, 61, 122, 0.8);
   font-size: var(--t-xs);
   color: var(--muted);
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .back::before {
@@ -706,10 +739,7 @@ main {
 }
 
 .back:hover {
-  background: var(--pink-soft);
-  border-color: var(--accent-soft, var(--pink-line));
   color: var(--accent);
-  text-decoration: none;
 }
 
 .back:hover::before {
