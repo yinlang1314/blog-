@@ -2,13 +2,18 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { formatDate } from '../lib/format';
+import { SITE } from '../consts';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+
+const tags = [...new Set(posts.flatMap((post) => post.data.tags ?? []))];
 ---
 
-<Base>
+<Base wide>
+  <div class="home">
+    <div>
   <div class="hero">
     <p class="intro">
       写点技术，写点生活。<span class="intro-note">慢一点，也不着急。</span>
@@ -41,4 +46,31 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
       </>
     )
   }
+    </div>
+
+    <aside class="rail">
+      <section class="rail-card">
+        <h2 class="rail-title">关于</h2>
+        <p>{SITE.description}</p>
+        <a class="rail-link" href="/about/">多了解一点 →</a>
+      </section>
+      {
+        tags.length > 0 && (
+          <section class="rail-card">
+            <h2 class="rail-title">标签</h2>
+            <ul class="tag-row">
+              {tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      <section class="rail-card">
+        <h2 class="rail-title">订阅</h2>
+        <p>想追更就用 RSS。</p>
+        <a class="rail-link" href="/rss.xml">RSS 订阅 →</a>
+      </section>
+    </aside>
+  </div>
 </Base>

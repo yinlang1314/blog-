@@ -6,7 +6,8 @@ const {
   title,
   description = SITE.description,
   type = 'website',
-} = Astro.props as { title?: string; description?: string; type?: string };
+  wide = false,
+} = Astro.props as { title?: string; description?: string; type?: string; wide?: boolean };
 
 const pageTitle = title ? title + ' · ' + SITE.title : SITE.title;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
@@ -30,7 +31,7 @@ const isCurrent = (href: string) => (href === '/' ? here === '/' : here.startsWi
     <meta property="og:url" content={canonical} />
     <meta name="generator" content={Astro.generator} />
   </head>
-  <body>
+  <body class={wide ? 'is-wide' : undefined}>
     <div class="petals" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span><span></span><span></span>

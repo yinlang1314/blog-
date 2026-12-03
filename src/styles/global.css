@@ -549,6 +549,78 @@ main {
   50% { transform: translateY(-3px) rotate(-4deg); }
 }
 
+/* 首页两栏：左边文章，右边信息栏 */
+.home {
+  display: grid;
+  gap: var(--s6);
+}
+
+@media (min-width: 62rem) {
+  .is-wide .wrap {
+    max-width: 64rem;
+  }
+
+  .home {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: var(--s7);
+    align-items: start;
+  }
+
+  .rail {
+    position: sticky;
+    top: calc(var(--s7) + 2rem);
+  }
+}
+
+.rail {
+  display: grid;
+  gap: var(--s4);
+}
+
+.rail-card {
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.rail-title {
+  margin: 0 0 var(--s2);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.rail-card p {
+  margin: 0 0 var(--s2);
+  font-size: var(--t-s);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.rail-link {
+  font-size: var(--t-xs);
+  color: var(--accent);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-row li {
+  padding: 2px var(--s2);
+  border-radius: var(--radius-pill);
+  background: var(--pink-soft);
+  color: var(--accent);
+  font-size: var(--t-xs);
+}
+
 /* 文章页返回 */
 .back {
   display: inline-block;
