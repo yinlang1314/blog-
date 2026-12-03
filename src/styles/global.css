@@ -621,18 +621,37 @@ main {
   font-size: var(--t-xs);
 }
 
-/* 文章页返回 */
+/* 文章页返回：胶囊芯片 */
 .back {
-  display: inline-block;
-  margin-left: calc(var(--s2) * -1);
-  padding: var(--s1) var(--s2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  margin-bottom: var(--s5);
+  padding: var(--s2) var(--s4);
+  border: 1px solid var(--pink-line);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 6px 18px -16px rgba(89, 61, 122, 0.8);
   font-size: var(--t-xs);
+  color: var(--muted);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.back::before {
+  content: "←";
   color: var(--accent);
+  transition: transform 0.15s ease;
 }
 
 .back:hover {
+  background: var(--pink-soft);
+  border-color: var(--accent-soft, var(--pink-line));
   color: var(--accent);
-  text-decoration: underline;
+  text-decoration: none;
+}
+
+.back:hover::before {
+  transform: translateX(-3px);
 }
 
 /* 照片墙 */
