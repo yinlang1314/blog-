@@ -1,17 +1,16 @@
-/* 方向：二次元。紫色插画底 + 圆角白卡 + 紫青点缀，装饰元素（圆角徽章、胶囊导航、虚线分隔）。
-   规则：6 个字号取自 1.25 比例，一个紫强调色，间距全部取自 4/8/12/16/24/32/48/64。
-   配色跟背景插画（薰衣草紫 + 霓虹青）走，--pink-* 是旧名字，装的是紫色系，别按字面理解。 */
+/* 方向：二次元。柔和渐变底 + 圆角白卡 + 粉色点缀，装饰元素（圆角徽章、胶囊导航、虚线分隔）。
+   规则：6 个字号取自 1.25 比例，一个粉色强调色，间距全部取自 4/8/12/16/24/32/48/64。 */
 
 :root {
-  --ink: #2a2342;
-  --muted: #665d85;
-  --accent: #6a3ad6;
-  --accent-2: #0f9bd7;
-  --blue: #3d8bf0;
+  --ink: #2f2941;
+  --muted: #6b6280;
+  --accent: #b02467;
+  --accent-2: #6d7ff0;
+  --blue: #3f96e0;
   --paper: #ffffff;
-  --pink-soft: #efe8ff;
-  --pink-line: #e2d8ff;
-  --line: #e7e1f6;
+  --pink-soft: #ffe4ef;
+  --pink-line: #f4dbe8;
+  --line: #ece4f3;
 
   --s1: 0.25rem;
   --s2: 0.5rem;
@@ -32,8 +31,8 @@
   --radius: 18px;
   --radius-pill: 999px;
 
-  --sans: "Noto Sans SC Variable", "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC",
-    "Microsoft YaHei", system-ui, sans-serif;
+  --sans: "LXGW WenKai Screen", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   --measure: 42rem;
@@ -121,8 +120,8 @@ a:hover {
   width: 10px;
   height: 10px;
   border-radius: 50% 0 50% 50%;
-  background: linear-gradient(135deg, #f6e2ff, #a788f2);
-  box-shadow: 0 0 10px rgba(167, 136, 242, 0.45);
+  background: linear-gradient(135deg, #ffe0ec, #f78fb8);
+  box-shadow: 0 0 10px rgba(247, 143, 184, 0.45);
   opacity: 0.72;
   --dx: 6vw;
   animation: petal-fall linear infinite;
@@ -224,8 +223,8 @@ a:hover {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #8a5cff, #4e1fae);
-  box-shadow: 0 0 0 4px rgba(138, 92, 255, 0.28);
+  background: linear-gradient(135deg, #ffa8cc, #c92d74);
+  box-shadow: 0 0 0 4px rgba(255, 168, 204, 0.28);
 }
 
 .brand:hover {
@@ -391,7 +390,7 @@ main {
 }
 
 .entry:hover .num {
-  background: linear-gradient(135deg, #8a5cff, #4e1fae);
+  background: linear-gradient(135deg, #ff9ec4, #c92d74);
   color: #ffffff;
 }
 
@@ -1452,7 +1451,7 @@ main {
   padding: 0 var(--s5);
   border: 0;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #8a5cff, #4e1fae);
+  background: linear-gradient(135deg, #ff9ec4, #c92d74);
   color: #ffffff;
   font: inherit;
   font-size: var(--t-s);
