@@ -1,0 +1,135 @@
+---
+// 留言 / 评论：读后端 /api/comments，提交后立刻回显。没配 API 或后端挂了，页面照常看。
+const api = import.meta.env.PUBLIC_API_BASE ?? '';
+
+const { path, title = '留言', hint = '说点什么吧，名字随便填。' } = Astro.props as {
+  path: string;
+  title?: string;
+  hint?: string;
+};
+---
+
+{api && (
+<section class="thread" data-api={api} data-path={path}>
+  <div class="thread-heading">
+    <h2 class="thread-title">{title}</h2>
+    <p class="thread-count" data-count></p>
+  </div>
+
+  <form class="thread-form">
+    <label class="thread-field">
+      <span>昵称</span>
+      <input name="name" maxlength="30" required autocomplete="nickname" />
+    </label>
+    <label class="thread-field">
+      <span>内容</span>
+      <textarea name="content" rows="4" maxlength="1000" required placeholder={hint}></textarea>
+    </label>
+    <input class="thread-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div class="thread-actions">
+      <span class="thread-note" data-note aria-live="polite"></span>
+      <button class="thread-submit" type="submit">发出去</button>
+    </div>
+  </form>
+
+  <ul class="thread-list" data-list></ul>
+  <p class="thread-empty" data-empty hidden>还没有留言，来当第一个。</p>
+</section>
+)}
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('.thread');
+    if (!root) return;
+    const api = root.dataset.api || '';
+    const path = root.dataset.path;
+    const form = root.querySelector('.thread-form');
+    const list = root.querySelector('[data-list]');
+    const empty = root.querySelector('[data-empty]');
+    const note = root.querySelector('[data-note]');
+    const count = root.querySelector('[data-count]');
+    const submit = root.querySelector('.thread-submit');
+
+    const say = (text) => {
+      note.textContent = text;
+    };
+
+    const render = (comments) => {
+      list.replaceChildren();
+      for (const comment of comments) {
+        const item = document.createElement('li');
+        const head = document.createElement('div');
+        head.className = 'thread-head';
+
+        const name = document.createElement('span');
+        name.className = 'thread-name';
+        name.textContent = comment.name;
+
+        const time = document.createElement('time');
+        time.className = 'thread-time';
+        time.dateTime = comment.createdAt;
+        time.textContent = comment.createdAt.slice(0, 10);
+
+        const body = document.createElement('p');
+        body.className = 'thread-body';
+        body.textContent = comment.content;
+
+        head.append(name, time);
+        item.append(head, body);
+        list.append(item);
+      }
+      empty.hidden = comments.length > 0;
+      count.textContent = comments.length > 0 ? comments.length + ' 条' : '';
+    };
+
+    const load = async () => {
+      try {
+        const response = await fetch(api + '/api/comments?path=' + encodeURIComponent(path));
+        if (!response.ok) throw new Error(String(response.status));
+        const data = await response.json();
+        render(data.comments || []);
+      } catch {
+        empty.hidden = true;
+        say('留言暂时连不上，等会儿再来看看。');
+      }
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const payload = {
+        path,
+        name: String(data.get('name') || '').trim(),
+        content: String(data.get('content') || '').trim(),
+        website: String(data.get('website') || ''),
+      };
+      if (!payload.name || !payload.content) {
+        say('昵称和内容都要填。');
+        return;
+      }
+      submit.disabled = true;
+      say('发送中…');
+      try {
+        const response = await fetch(api + '/api/comments', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          say(body.error === 'content too long' ? '太长了，1000 字以内。' : body.error || '没发出去，过会儿再试。');
+          return;
+        }
+        form.reset();
+        say('发出去了，刷新也还在。');
+        await load();
+      } catch {
+        say('连不上，先记下来，等会儿再发。');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    load();
+  })();
+</script>

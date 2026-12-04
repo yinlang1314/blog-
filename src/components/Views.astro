@@ -1,0 +1,44 @@
+---
+// 阅读数：配了后端才渲染；没配就什么都不输出，页面跟以前一样。
+const api = import.meta.env.PUBLIC_API_BASE ?? '';
+
+const { path } = Astro.props as { path: string };
+---
+
+{api && <span class="views" data-api={api} data-path={path} hidden>阅读</span>}
+
+<script is:inline>
+  (() => {
+    const el = document.querySelector('.views');
+    if (!el) return;
+    const api = el.dataset.api || '';
+    const path = el.dataset.path;
+    const sessionKey = 'viewed:' + path;
+    const show = (n) => {
+      if (!Number.isInteger(n)) return;
+      el.textContent = n + ' 阅读';
+      el.hidden = false;
+    };
+
+    const ping = async () => {
+      try {
+        if (!sessionStorage.getItem(sessionKey)) {
+          const posted = await fetch(api + '/api/views', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ path }),
+          });
+          if (posted.ok) sessionStorage.setItem(sessionKey, '1');
+        }
+        const response = await fetch(api + '/api/views?path=' + encodeURIComponent(path));
+        if (!response.ok) return;
+        const data = await response.json();
+        show(data.views);
+      } catch {
+        /* 后端没起来就当没这个功能 */
+      }
+    };
+
+    ping();
+  })();
+</script>

@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Giscus from '../../components/Giscus.astro';
+import Thread from '../../components/Thread.astro';
+import Views from '../../components/Views.astro';
 import { getCollection, render } from 'astro:content';
 import { getPosts, postPath, tagPath } from '../../lib/posts';
 import { readingMeta } from '../../lib/reading';
@@ -34,6 +36,7 @@ const { chars, minutes } = readingMeta(post.body ?? '');
           <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
           <span>{chars} 字</span>
           <span>{minutes} 分钟</span>
+          <Views path={postPath(post.id)} />
           {post.data.tags.map((tag: string) => (
             <a class="tag" href={tagPath(tag)}>{tag}</a>
           ))}
@@ -60,6 +63,8 @@ const { chars, minutes } = readingMeta(post.body ?? '');
           )}
         </nav>
       )}
+
+      <Thread path={postPath(post.id)} title="留言" />
 
       <Giscus />
     </article>

@@ -1340,6 +1340,182 @@ main {
   font-size: var(--t-xs);
 }
 
+/* ===== 阅读数 ===== */
+.views {
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.views[hidden] {
+  display: none;
+}
+
+/* ===== 页脚链接 ===== */
+.footer-links {
+  display: inline-flex;
+  gap: var(--s4);
+}
+
+/* ===== 留言 ===== */
+.thread {
+  max-width: var(--measure);
+  margin: var(--s7) auto 0;
+}
+
+.post-layout .thread {
+  max-width: none;
+  margin: var(--s6) 0 0;
+}
+
+.thread-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+  padding-bottom: var(--s2);
+  border-bottom: 1px dashed var(--pink-line);
+}
+
+.thread-title {
+  margin: 0;
+  font-size: var(--t-m);
+  font-weight: 700;
+}
+
+.thread-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.thread-form {
+  display: grid;
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+}
+
+.thread-field {
+  display: grid;
+  gap: var(--s1);
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.thread-field input,
+.thread-field textarea {
+  width: 100%;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--pink-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-s);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.thread-field input:focus,
+.thread-field textarea:focus {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+.thread-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+.thread-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.thread-note {
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.thread-submit {
+  min-height: 40px;
+  padding: 0 var(--s5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #ff9ec4, #c92d74);
+  color: #ffffff;
+  font: inherit;
+  font-size: var(--t-s);
+  cursor: pointer;
+  box-shadow: 0 12px 24px -18px rgba(201, 45, 116, 0.9);
+}
+
+.thread-submit:hover {
+  filter: brightness(1.06);
+}
+
+.thread-submit:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.thread-list {
+  display: grid;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thread-list > li {
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.thread-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.thread-name {
+  color: var(--accent);
+  font-size: var(--t-s);
+  font-weight: 600;
+}
+
+.thread-time {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+}
+
+.thread-body {
+  margin: var(--s2) 0 0;
+  color: var(--ink);
+  font-size: var(--t-s);
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.thread-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
 /* 空状态 */
 .empty {
   max-width: var(--prose);
