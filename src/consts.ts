@@ -7,6 +7,8 @@ export const SITE = {
 
 export const NAV = [
   { href: '/', label: '首页' },
+  { href: '/archive/', label: '归档' },
+  { href: '/tags/', label: '标签' },
   { href: '/photos/', label: '照片' },
   { href: '/projects/', label: '作品' },
   { href: '/about/', label: '关于' },

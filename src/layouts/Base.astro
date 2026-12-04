@@ -1,5 +1,6 @@
 ---
 import { SITE, NAV } from '../consts';
+import Search from '../components/Search.astro';
 import '../styles/global.css';
 
 const {
@@ -49,6 +50,7 @@ const isCurrent = (href: string) => (href === '/' ? here === '/' : here.startsWi
           {NAV.map((item) => (
             <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
           ))}
+          <Search />
         </nav>
       </div>
     </header>
@@ -71,5 +73,21 @@ const isCurrent = (href: string) => (href === '/' ? here === '/' : here.startsWi
         <a href="/rss.xml">RSS</a>
       </div>
     </footer>
+
+    <button class="to-top" type="button" id="to-top" aria-label="回到顶部">↑</button>
+
+    <script is:inline>
+      (() => {
+        const button = document.getElementById('to-top');
+        if (!button) return;
+        const sync = () => button.classList.toggle('is-on', window.scrollY > 600);
+        window.addEventListener('scroll', sync, { passive: true });
+        sync();
+        button.addEventListener('click', () => {
+          const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
   </body>
 </html>

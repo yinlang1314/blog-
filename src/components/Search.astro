@@ -1,0 +1,104 @@
+---
+// 站内搜索：首页列表接口 + 浏览器本地过滤，不需要任何后端。
+---
+<button class="nav-search" type="button" id="search-open" aria-label="搜索文章">搜索</button>
+
+<dialog class="search" id="search" aria-label="搜索文章">
+  <div class="search-box">
+    <form class="search-bar" method="dialog">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="搜标题、摘要、标签…"
+        autocomplete="off"
+        aria-label="搜索关键词"
+      />
+      <button class="search-close" value="close" aria-label="关闭搜索">✕</button>
+    </form>
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint" id="search-hint">输几个字试试，Esc 关掉。</p>
+  </div>
+</dialog>
+
+<script is:inline>
+  (() => {
+    const dialog = document.getElementById('search');
+    const openButton = document.getElementById('search-open');
+    const input = document.getElementById('search-input');
+    const list = document.getElementById('search-results');
+    const hint = document.getElementById('search-hint');
+    if (!dialog || !openButton || !input || !list || !hint) return;
+
+    let index = null;
+    let loading = null;
+
+    const load = () => {
+      if (!loading) {
+        loading = fetch('/search-index.json')
+          .then((response) => (response.ok ? response.json() : []))
+          .catch(() => [])
+          .then((items) => (index = items));
+      }
+      return loading;
+    };
+
+    const render = (items, keyword) => {
+      list.replaceChildren();
+      if (!keyword) {
+        hint.textContent = '输几个字试试，Esc 关掉。';
+        hint.hidden = false;
+        return;
+      }
+      if (items.length === 0) {
+        hint.textContent = '没找到「' + keyword + '」。';
+        hint.hidden = false;
+        return;
+      }
+      hint.hidden = true;
+      for (const item of items.slice(0, 8)) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.textContent = item.title;
+        const meta = document.createElement('span');
+        meta.className = 'sr-meta';
+        meta.textContent = item.date + (item.tags.length ? ' · ' + item.tags.join(' / ') : '');
+        li.append(link, meta);
+        list.append(li);
+      }
+    };
+
+    const search = async () => {
+      await load();
+      const keyword = input.value.trim().toLowerCase();
+      const items = (index ?? []).filter((item) =>
+        [item.title, item.description, ...(item.tags ?? [])].join(' ').toLowerCase().includes(keyword),
+      );
+      render(items, input.value.trim());
+    };
+
+    const open = () => {
+      if (!dialog.open) dialog.showModal();
+      load();
+      input.value = '';
+      render([], '');
+      input.focus();
+    };
+
+    openButton.addEventListener('click', open);
+    input.addEventListener('input', search);
+
+    document.addEventListener('keydown', (event) => {
+      const typing = event.target instanceof HTMLElement &&
+        (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA');
+      if (!typing && (event.key === '/' || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k'))) {
+        event.preventDefault();
+        open();
+      }
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  })();
+</script>

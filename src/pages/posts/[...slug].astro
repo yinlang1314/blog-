@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Giscus from '../../components/Giscus.astro';
 import { getCollection, render } from 'astro:content';
+import { getPosts, postPath, tagPath } from '../../lib/posts';
+import { readingMeta } from '../../lib/reading';
 import { formatDate } from '../../lib/format';
 
 export async function getStaticPaths() {
@@ -13,10 +15,12 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 
 const toc = headings.filter((heading) => heading.depth <= 3);
-const others = (await getCollection('posts', ({ data }) => !data.draft))
-  .filter((item) => item.id !== post.id)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 5);
+const all = await getPosts();
+const position = all.findIndex((item) => item.id === post.id);
+const older = position >= 0 && position < all.length - 1 ? all[position + 1] : undefined;
+const newer = position > 0 ? all[position - 1] : undefined;
+const others = all.filter((item) => item.id !== post.id).slice(0, 5);
+const { chars, minutes } = readingMeta(post.body ?? '');
 ---
 
 <Base title={post.data.title} description={post.data.description} type="article" wide>
@@ -28,13 +32,34 @@ const others = (await getCollection('posts', ({ data }) => !data.draft))
         <h1>{post.data.title}</h1>
         <div class="post-meta">
           <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-          {post.data.tags.map((tag: string) => <span class="tag">{tag}</span>)}
+          <span>{chars} 字</span>
+          <span>{minutes} 分钟</span>
+          {post.data.tags.map((tag: string) => (
+            <a class="tag" href={tagPath(tag)}>{tag}</a>
+          ))}
         </div>
       </header>
 
       <div class="prose">
         <Content />
       </div>
+
+      {(older || newer) && (
+        <nav class="post-nav" aria-label="上一篇 / 下一篇">
+          {older && (
+            <a class="post-nav-item" href={postPath(older.id)}>
+              <span class="post-nav-dir">← 上一篇</span>
+              <span class="post-nav-title">{older.data.title}</span>
+            </a>
+          )}
+          {newer && (
+            <a class="post-nav-item post-nav-next" href={postPath(newer.id)}>
+              <span class="post-nav-dir">下一篇 →</span>
+              <span class="post-nav-title">{newer.data.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
 
       <Giscus />
     </article>
@@ -56,7 +81,9 @@ const others = (await getCollection('posts', ({ data }) => !data.draft))
         <div class="rail-card">
           <p class="rail-title">标签</p>
           <ul class="tag-row">
-            {post.data.tags.map((tag: string) => <li>{tag}</li>)}
+            {post.data.tags.map((tag: string) => (
+              <li><a href={tagPath(tag)}>{tag}</a></li>
+            ))}
           </ul>
         </div>
       )}
@@ -71,7 +98,7 @@ const others = (await getCollection('posts', ({ data }) => !data.draft))
           <ul class="rail-list">
             {others.map((item) => (
               <li>
-                <a href={'/posts/' + item.id + '/'}>{item.data.title}</a>
+                <a href={postPath(item.id)}>{item.data.title}</a>
               </li>
             ))}
           </ul>

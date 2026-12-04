@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, postPath } from '../lib/posts';
+import { formatDate } from '../lib/format';
+
+const posts = await getPosts();
+
+const byYear = new Map<string, typeof posts>();
+for (const post of posts) {
+  const year = String(post.data.date.getUTCFullYear());
+  const list = byYear.get(year) ?? [];
+  list.push(post);
+  byYear.set(year, list);
+}
+const years = [...byYear.entries()];
+---
+
+<Base title="归档" description="按年份排的文章目录。">
+  <header class="page-head">
+    <p class="eyebrow">Archive</p>
+    <h1 class="page-title">归档</h1>
+  </header>
+
+  {
+    posts.length === 0 ? (
+      <p class="empty">还没有文章。</p>
+    ) : (
+      <>
+        <p class="page-note">一共 {posts.length} 篇，按年份排。</p>
+        <div class="archive">
+          {years.map(([year, list]) => (
+            <section>
+              <h2 class="archive-year">
+                {year}
+                <span>{list.length} 篇</span>
+              </h2>
+              <ul class="archive-list">
+                {list.map((post) => (
+                  <li>
+                    <a href={postPath(post.id)}>
+                      <span>{post.data.title}</span>
+                      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </>
+    )
+  }
+</Base>
