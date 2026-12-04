@@ -1,16 +1,23 @@
 ---
-// 留言 / 评论：读后端 /api/comments，提交后立刻回显。没配 API 或后端挂了，页面照常看。
+// 留言 / 评论：读 /api/comments，发完立刻回显。
+// 默认先藏着，后端通了才出现，免得每篇文章底下挂一个连不上的空框。
+// 留言板页传 `visibleWhenOffline`，那里“连不上”本身就是要说的事。
 const api = import.meta.env.PUBLIC_API_BASE ?? '';
 
-const { path, title = '留言', hint = '说点什么吧，名字随便填。' } = Astro.props as {
+const {
+  path,
+  title = '留言',
+  hint = '说点什么吧，名字随便填。',
+  visibleWhenOffline = false,
+} = Astro.props as {
   path: string;
   title?: string;
   hint?: string;
+  visibleWhenOffline?: boolean;
 };
 ---
 
-{api && (
-<section class="thread" data-api={api} data-path={path}>
+<section class="thread" data-api={api} data-path={path} data-visible={visibleWhenOffline ? '1' : '0'} hidden={!visibleWhenOffline}>
   <div class="thread-heading">
     <h2 class="thread-title">{title}</h2>
     <p class="thread-count" data-count></p>
@@ -35,7 +42,6 @@ const { path, title = '留言', hint = '说点什么吧，名字随便填。' } 
   <ul class="thread-list" data-list></ul>
   <p class="thread-empty" data-empty hidden>还没有留言，来当第一个。</p>
 </section>
-)}
 
 <script is:inline>
   (() => {
@@ -43,9 +49,11 @@ const { path, title = '留言', hint = '说点什么吧，名字随便填。' } 
     if (!root) return;
     const api = root.dataset.api || '';
     const path = root.dataset.path;
+    const sticky = root.dataset.visible === '1';
     const form = root.querySelector('.thread-form');
     const list = root.querySelector('[data-list]');
     const empty = root.querySelector('[data-empty]');
+    const EMPTY_TEXT = empty.textContent;
     const note = root.querySelector('[data-note]');
     const count = root.querySelector('[data-count]');
     const submit = root.querySelector('.thread-submit');
@@ -78,8 +86,19 @@ const { path, title = '留言', hint = '说点什么吧，名字随便填。' } 
         item.append(head, body);
         list.append(item);
       }
+      empty.textContent = EMPTY_TEXT;
       empty.hidden = comments.length > 0;
       count.textContent = comments.length > 0 ? comments.length + ' 条' : '';
+    };
+
+    const offline = () => {
+      if (sticky) {
+        form.hidden = true;
+        empty.textContent = '留言暂时连不上，等会儿再来看看。';
+        empty.hidden = false;
+      } else {
+        root.hidden = true;
+      }
     };
 
     const load = async () => {
@@ -88,9 +107,10 @@ const { path, title = '留言', hint = '说点什么吧，名字随便填。' } 
         if (!response.ok) throw new Error(String(response.status));
         const data = await response.json();
         render(data.comments || []);
+        root.hidden = false;
+        form.hidden = false;
       } catch {
-        empty.hidden = true;
-        say('留言暂时连不上，等会儿再来看看。');
+        offline();
       }
     };
 

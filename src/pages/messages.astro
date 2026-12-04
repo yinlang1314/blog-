@@ -1,9 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Thread from '../components/Thread.astro';
-
-// 后端没接上时不留一个假输入框，直接说清楚。
-const api = import.meta.env.PUBLIC_API_BASE ?? '';
 ---
 
 <Base title="留言板" description="想说什么都行，不用挑话题。">
@@ -12,9 +9,5 @@ const api = import.meta.env.PUBLIC_API_BASE ?? '';
     <h1 class="page-title">留言板</h1>
   </header>
 
-  {api ? (
-    <Thread path="/messages/" title="随便说" hint="路过就留一句，不用挑话题。" />
-  ) : (
-    <p class="empty">留言板还没接上后端，等接好了这里就能留言。</p>
-  )}
+  <Thread path="/messages/" title="随便说" hint="路过就留一句，不用挑话题。" visibleWhenOffline />
 </Base>

@@ -1396,6 +1396,10 @@ main {
   margin-bottom: var(--s5);
 }
 
+.thread-form[hidden] {
+  display: none;
+}
+
 .thread-field {
   display: grid;
   gap: var(--s1);

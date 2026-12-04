@@ -1,11 +1,11 @@
 ---
-// 阅读数：配了后端才渲染；没配就什么都不输出，页面跟以前一样。
+// 阅读数：先藏起来，拿到数字才显示；后端没有就当没这个功能。
 const api = import.meta.env.PUBLIC_API_BASE ?? '';
 
 const { path } = Astro.props as { path: string };
 ---
 
-{api && <span class="views" data-api={api} data-path={path} hidden>阅读</span>}
+<span class="views" data-api={api} data-path={path} hidden>阅读</span>
 
 <script is:inline>
   (() => {
