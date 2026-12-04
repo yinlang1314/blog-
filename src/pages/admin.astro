@@ -1,0 +1,259 @@
+---
+import Base from '../layouts/Base.astro';
+
+const api = import.meta.env.PUBLIC_API_BASE ?? '';
+---
+
+<Base title="留言管理" description="站内留言管理。">
+  <header class="page-head">
+    <p class="eyebrow">Admin</p>
+    <h1 class="page-title">留言管理</h1>
+  </header>
+
+  <section class="admin" data-api={api} id="admin">
+    <form class="admin-login" id="admin-login">
+      <label for="admin-token">管理口令</label>
+      <input
+        id="admin-token"
+        name="token"
+        type="password"
+        autocomplete="current-password"
+        placeholder="ADMIN_TOKEN"
+        required
+      />
+      <button type="submit">载入</button>
+    </form>
+
+    <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+    <ul class="admin-list" id="admin-list"></ul>
+  </section>
+</Base>
+
+<style>
+  .admin {
+    max-width: var(--measure);
+    margin-top: var(--s5);
+  }
+
+  .admin-login {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+  }
+
+  .admin-login label {
+    font-size: var(--t-xs);
+    color: var(--muted);
+  }
+
+  .admin-login input {
+    flex: 1 1 14rem;
+    min-height: 2.5rem;
+    padding: 0 var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--t-xs);
+  }
+
+  .admin-login button {
+    min-height: 2.5rem;
+    padding: 0 var(--s5);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-size: var(--t-xs);
+    cursor: pointer;
+  }
+
+  .admin-status {
+    margin: var(--s3) 0 0;
+    font-size: var(--t-xs);
+    color: var(--muted);
+  }
+
+  .admin-list {
+    margin: var(--s4) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--s3);
+  }
+
+  .admin-item {
+    padding: var(--s3) var(--s4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+
+  .admin-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: baseline;
+    font-size: var(--t-xs);
+    color: var(--muted);
+  }
+
+  .admin-name {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .admin-body {
+    margin: var(--s2) 0 0;
+    color: var(--ink);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-del {
+    margin-top: var(--s2);
+    padding: 0.15rem var(--s3);
+    border: 1px solid var(--pink-line);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: var(--t-xs);
+    cursor: pointer;
+  }
+
+  .admin-del:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+</style>
+
+<script>
+  const root = document.getElementById('admin');
+  const form = document.getElementById('admin-login');
+  const input = document.getElementById('admin-token');
+  const status = document.getElementById('admin-status');
+  const list = document.getElementById('admin-list');
+
+  if (root && form && input && status && list) {
+    const base = root.dataset.api || '';
+    const KEY = 'admin-token';
+
+    const say = (text) => {
+      status.textContent = text;
+    };
+
+    const saved = sessionStorage.getItem(KEY);
+    if (saved) input.value = saved;
+
+    const load = async () => {
+      const token = input.value.trim();
+      if (!token) {
+        say('先填口令。');
+        return;
+      }
+      sessionStorage.setItem(KEY, token);
+      say('载入中…');
+
+      let res;
+      try {
+        res = await fetch(base + '/admin/comments', {
+          headers: { authorization: 'Bearer ' + token },
+        });
+      } catch {
+        say('连不上后台，等会儿再试。');
+        return;
+      }
+
+      if (res.status === 401) {
+        sessionStorage.removeItem(KEY);
+        list.replaceChildren();
+        say('口令不对。');
+        return;
+      }
+      if (res.status === 503) {
+        say('后台没开——线上还没设 ADMIN_TOKEN。');
+        return;
+      }
+      if (!res.ok) {
+        say('读取失败（' + res.status + '）。');
+        return;
+      }
+
+      const data = await res.json();
+      const items = Array.isArray(data.comments) ? data.comments : [];
+      list.replaceChildren();
+      say(
+        items.length === 0
+          ? '一条留言都没有。'
+          : '共 ' + items.length + ' 条。',
+      );
+
+      for (const item of items) {
+        const li = document.createElement('li');
+        li.className = 'admin-item';
+
+        const head = document.createElement('div');
+        head.className = 'admin-head';
+
+        const name = document.createElement('span');
+        name.className = 'admin-name';
+        name.textContent = item.name;
+        head.append(name);
+
+        const where = document.createElement('span');
+        where.textContent = item.path;
+        head.append(where);
+
+        const when = document.createElement('span');
+        when.textContent = new Date(item.createdAt).toLocaleString('zh-CN');
+        head.append(when);
+
+        const body = document.createElement('p');
+        body.className = 'admin-body';
+        body.textContent = item.content;
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'admin-del';
+        del.textContent = '删掉';
+        del.addEventListener('click', async () => {
+          if (!confirm('删掉「' + item.name + '」的这条留言？删了找不回来。')) return;
+          del.disabled = true;
+          try {
+            const r = await fetch(
+              base + '/admin/comments/' + encodeURIComponent(item.id),
+              {
+                method: 'DELETE',
+                headers: { authorization: 'Bearer ' + token },
+              },
+            );
+            if (r.ok) {
+              li.remove();
+              say('已删除。');
+            } else {
+              say('删除失败（' + r.status + '）。');
+              del.disabled = false;
+            }
+          } catch {
+            say('连不上后台，没删成。');
+            del.disabled = false;
+          }
+        });
+
+        li.append(head, body, del);
+        list.append(li);
+      }
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      load();
+    });
+
+    if (saved) load();
+  }
+</script>
